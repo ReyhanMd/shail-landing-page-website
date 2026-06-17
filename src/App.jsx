@@ -1,64 +1,125 @@
-import {
-  ArrowRight,
-  ChevronRight,
-  Circle,
-  Sparkles,
-} from 'lucide-react'
+import { useState } from 'react'
+import { ArrowRight, Circle, ShieldCheck, CheckCircle2 } from 'lucide-react'
+
+function Github({ className }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+      <path d="M9 18c-4.51 2-5-2-7-2" />
+    </svg>
+  )
+}
+
+function Linkedin({ className }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
+  )
+}
 import { TextGlitch } from './components/TextGlitch.jsx'
-import ASMRBackground from './components/ASMRBackground.jsx'
+import { CursorTracker } from './components/CursorTracker.jsx'
+import { ConstellationAnimation } from './components/ConstellationAnimation.jsx'
+import { CapabilitiesGrid } from './components/CapabilitiesGrid.jsx'
+import { ScrollScalePlayer } from './components/ScrollScalePlayer.jsx'
+import { IntegrationsCarousel } from './components/IntegrationsCarousel.jsx'
+import { BlueprintRoadmap } from './components/BlueprintRoadmap.jsx'
+import { F6Injections } from './components/F6Injections.jsx'
 
 export default function ShailLandingPage() {
+  const [email, setEmail] = useState('')
+  const [submitted, setSubmitted] = useState(false)
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    if (!email) return
+    setSubmitted(true)
+    setTimeout(() => {
+      setSubmitted(false)
+      setEmail('')
+    }, 4000)
+  }
+
   return (
     <main className="min-h-screen bg-[#050505] text-white overflow-hidden selection:bg-white selection:text-black">
-      <BackgroundGrid />
+      {/* Signature ambient cursor tracker */}
+      <CursorTracker />
 
-      <HeroSection />
+      {/* Scroll-triggered context injection engine */}
+      <F6Injections />
 
-      <FragmentationSection />
+      {/* Hero fold */}
+      <HeroSection
+        email={email}
+        setEmail={setEmail}
+        submitted={submitted}
+        handleSubmit={handleSubmit}
+      />
 
-      <WorkflowSection />
+      {/* Section 2: Bento Capabilities Grid */}
+      <div id="capabilities">
+        <CapabilitiesGrid />
+      </div>
 
-      <PhilosophySection />
+      {/* Section 3: Cinematic scaling demo */}
+      <ScrollScalePlayer />
 
-      <PricingSection />
+      {/* Section 4: Split integrations carousel */}
+      <div id="carousel">
+        <IntegrationsCarousel />
+      </div>
 
-      <FinalCTA />
+      {/* Section 5: Technical blueprint roadmap */}
+      <div id="roadmap">
+        <BlueprintRoadmap />
+      </div>
+
+      {/* Section 6: Team & Trust Layer */}
+      <TeamAndTrustSection />
+
+      {/* Section 7: Final CTA Footer */}
+      <FinalCTAFooter
+        email={email}
+        setEmail={setEmail}
+        submitted={submitted}
+        handleSubmit={handleSubmit}
+      />
     </main>
   )
 }
 
-function BackgroundGrid() {
+function HeroSection({ email, setEmail, submitted, handleSubmit }) {
   return (
-    <div className="fixed inset-0 opacity-[0.045] pointer-events-none">
-      <div
-        className="absolute inset-0"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px)',
-          backgroundSize: '72px 72px',
-        }}
-      />
-    </div>
-  )
-}
-
-function HeroSection() {
-  return (
-    <section className="relative min-h-screen flex items-center px-6 md:px-12 lg:px-20 py-24 overflow-hidden">
-      {/* Dynamic kinetic particle background */}
-      <ASMRBackground />
-
-      <div className="max-w-[1600px] mx-auto w-full grid lg:grid-cols-[0.9fr_1.1fr] gap-20 items-center">
-        <div className="relative z-10">
-          <div className="inline-flex items-center gap-3 border border-white/10 rounded-full px-6 py-3 mb-10 bg-white/[0.02] backdrop-blur-sm">
-            <Circle className="w-2 h-2 fill-cyan-300 text-cyan-300" />
-
-            <span className="text-[12px] tracking-[0.28em] uppercase text-cyan-200/90">
-              Workflow Continuity Runtime
+    <section className="relative min-h-screen flex items-center px-6 md:px-12 lg:px-20 py-24 border-b border-white/5 bg-[#050505] overflow-hidden">
+      <div className="max-w-[1600px] mx-auto w-full grid lg:grid-cols-[0.95fr_1.05fr] gap-20 items-center">
+        <div className="relative z-10 space-y-10">
+          
+          <div className="inline-flex items-center gap-3 border border-white/10 rounded-full px-6 py-3 bg-white/[0.02] backdrop-blur-sm">
+            <Circle className="w-2 h-2 fill-cyan-300 text-cyan-300 animate-pulse" />
+            <span className="text-[12px] tracking-[0.28em] uppercase text-cyan-200/90 font-medium">
+              Overlay Context Layer
             </span>
           </div>
 
-          <div className="leading-[0.88] tracking-[-0.08em] font-semibold text-[64px] sm:text-[88px] lg:text-[112px]">
+          <div className="leading-[0.88] tracking-[-0.08em] font-semibold text-[64px] sm:text-[88px] lg:text-[104px]">
             <TextGlitch text="STOP" delay={0.0} />
             <TextGlitch text="RE-" delay={0.1} />
             <TextGlitch text="EXPLAINING" delay={0.2} />
@@ -66,322 +127,196 @@ function HeroSection() {
             <TextGlitch text="WORK." delay={0.4} />
           </div>
 
-          <p className="mt-10 text-[18px] md:text-[22px] leading-[1.7] text-white/58 max-w-[620px] font-light">
-            SHAIL makes your AI tools remember context,
-            decisions, workflows, and intent — across ChatGPT,
-            Claude, Cursor, browsers, cloud data, and local systems.
+          <p className="text-[18px] md:text-[21px] leading-[1.65] text-white/50 max-w-[620px] font-light">
+            SHAIL is an ambient context layer that synchronizes decisions, files, and intent across Claude, VS Code, Notion, and Terminal tools natively.
           </p>
 
-          <div className="mt-12 flex flex-wrap gap-4">
-            <button className="h-14 px-8 bg-white text-black rounded-full text-[15px] font-medium hover:opacity-90 transition-all duration-300">
-              Join Waitlist
-            </button>
+          {/* Minimal Waitlist Form */}
+          <div className="max-w-[480px]">
+            <form onSubmit={handleSubmit} className="relative flex items-center p-1.5 border border-white/10 rounded-full bg-white/[0.02] focus-within:border-[#3B8BD4]/50 transition-all duration-300">
+              <input
+                type="email"
+                required
+                placeholder="Enter your email for the overlay alpha..."
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full bg-transparent px-5 py-3 text-[14px] text-white outline-none placeholder-white/30"
+              />
+              <button
+                type="submit"
+                data-hover-glow="true"
+                className="h-12 px-6 bg-white text-black font-semibold rounded-full text-[13px] uppercase tracking-wider hover:opacity-90 transition-all duration-300 flex items-center gap-2 whitespace-nowrap"
+              >
+                {submitted ? 'Joined' : 'Get Access'}
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </form>
+            {submitted && (
+              <div className="text-[11px] text-[#3B8BD4] font-mono uppercase tracking-wider mt-3 pl-5 flex items-center gap-1.5 animate-pulse">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                Waitlist registered. Welcome to the flow.
+              </div>
+            )}
+          </div>
+        </div>
 
-            <button className="h-14 px-8 border border-white/10 rounded-full text-[15px] text-white/72 hover:bg-white/[0.03] transition-all duration-300 flex items-center gap-2">
-              Watch Runtime
+        {/* Right side constellation canvas */}
+        <div className="relative z-10 hidden lg:block">
+          <ConstellationAnimation />
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function TeamAndTrustSection() {
+  return (
+    <section className="relative py-32 px-6 md:px-12 lg:px-20 border-t border-white/5 bg-[#050505]">
+      <div className="max-w-[1300px] mx-auto grid lg:grid-cols-[0.4fr_0.6fr] gap-20 items-start">
+        
+        {/* Shail Garg Profile Card */}
+        <div className="border border-white/5 bg-white/[0.01] rounded-[32px] p-10 hover:border-white/10 transition-all duration-300">
+          <div className="w-20 h-20 rounded-[24px] bg-gradient-to-tr from-[#3B8BD4] to-cyan-300 flex items-center justify-center text-[36px] font-bold text-black select-none">
+            SG
+          </div>
+          
+          <h3 className="text-[24px] font-semibold mt-8 text-white/90">Shail Garg</h3>
+          <p className="text-[12px] font-mono uppercase tracking-widest text-[#3B8BD4] mt-1">
+            Founder & Architect
+          </p>
+
+          <p className="text-[13.5px] leading-relaxed text-white/50 mt-6">
+            Building local-first compute substrates to eliminate cognitive friction and replace tedious workspace tooling layers.
+          </p>
+
+          <div className="flex gap-4 mt-8">
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noreferrer"
+              className="w-10 h-10 rounded-xl border border-white/5 bg-white/[0.02] flex items-center justify-center hover:bg-white/5 transition-colors"
+            >
+              <Github className="w-4 h-4 text-white/60" />
+            </a>
+            <a
+              href="https://linkedin.com"
+              target="_blank"
+              rel="noreferrer"
+              className="w-10 h-10 rounded-xl border border-white/5 bg-white/[0.02] flex items-center justify-center hover:bg-white/5 transition-colors"
+            >
+              <Linkedin className="w-4 h-4 text-white/60" />
+            </a>
+          </div>
+        </div>
+
+        {/* Local-First Privacy Trust Layer */}
+        <div className="space-y-10 lg:pl-10">
+          <div>
+            <span className="text-[12px] uppercase tracking-[0.25em] text-[#3B8BD4] font-semibold">
+              Trust & Architecture
+            </span>
+            <h2 className="text-[36px] md:text-[48px] font-semibold tracking-[-0.05em] mt-4 leading-tight">
+              On-device first. Zero surveillance.
+            </h2>
+          </div>
+
+          <p className="text-[16px] leading-relaxed text-white/55 font-light">
+            Typical tools index your system state into remote data warehouses. SHAIL takes the opposite approach: your context layer operates fully on your machine.
+          </p>
+
+          <div className="grid sm:grid-cols-2 gap-8 pt-4">
+            <div className="space-y-3">
+              <div className="flex items-center gap-2.5 text-[#3B8BD4]">
+                <ShieldCheck className="w-5 h-5" />
+                <h4 className="text-[15px] font-semibold">Local-First Indexing</h4>
+              </div>
+              <p className="text-[13px] leading-relaxed text-white/45">
+                All database checkpointers, SQLite tables, and vector embeddings reside on-device.
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              <div className="flex items-center gap-2.5 text-[#3B8BD4]">
+                <Circle className="w-3.5 h-3.5 fill-[#3B8BD4] text-[#3B8BD4]" />
+                <h4 className="text-[15px] font-semibold">Policy-Gated Consent</h4>
+              </div>
+              <p className="text-[13px] leading-relaxed text-white/45">
+                Every action taken by the executor engine halts for explicit human approval via the HUD overlay.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  )
+}
+
+function FinalCTAFooter({ email, setEmail, submitted, handleSubmit }) {
+  return (
+    <footer className="relative py-48 px-6 md:px-12 lg:px-20 border-t border-white/5 bg-[#070709] overflow-hidden">
+      
+      {/* Dynamic looping background graphic */}
+      <svg className="absolute inset-0 w-full h-full opacity-[0.03] pointer-events-none z-0">
+        <path
+          d="M -100 200 Q 500 50 1100 250 T 1700 200"
+          fill="none"
+          stroke="#3B8BD4"
+          strokeWidth="3.5"
+          strokeDasharray="6 6"
+          className="animate-dash"
+        />
+        <path
+          d="M -100 300 Q 600 450 1200 200 T 1800 350"
+          fill="none"
+          stroke="cyan"
+          strokeWidth="2.5"
+          strokeDasharray="4 4"
+          className="animate-dash"
+        />
+      </svg>
+
+      <div className="max-w-[800px] mx-auto text-center relative z-10 space-y-12">
+        <h2 className="text-[48px] md:text-[80px] tracking-[-0.07em] font-semibold leading-tight text-white/95">
+          Eliminate digital friction.
+        </h2>
+        
+        <p className="text-[17px] md:text-[20px] leading-relaxed text-white/50 max-w-[620px] mx-auto font-light">
+          Join the alpha waitlist to sync workspace memory directly across your programming and research agents.
+        </p>
+
+        {/* Waitlist Box */}
+        <div className="max-w-[480px] mx-auto">
+          <form onSubmit={handleSubmit} className="relative flex items-center p-1.5 border border-white/10 rounded-full bg-white/[0.02] focus-within:border-[#3B8BD4]/50 transition-all duration-300">
+            <input
+              type="email"
+              required
+              placeholder="Enter your email address..."
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full bg-transparent px-5 py-3 text-[14px] text-white outline-none placeholder-white/30"
+            />
+            <button
+              type="submit"
+              data-hover-glow="true"
+              className="h-12 px-6 bg-white text-black font-semibold rounded-full text-[13px] uppercase tracking-wider hover:opacity-90 transition-all duration-300 flex items-center gap-2 whitespace-nowrap"
+            >
+              {submitted ? 'Registered' : 'Join Waitlist'}
               <ArrowRight className="w-4 h-4" />
             </button>
-          </div>
-        </div>
-
-        <div className="relative h-[760px] hidden lg:block">
-          <div className="absolute left-0 top-0 w-[46%] h-full">
-            <ChaosPanel />
-          </div>
-
-          <div className="absolute left-1/2 top-0 -translate-x-1/2 h-full flex items-center justify-center">
-            <div className="relative flex flex-col items-center">
-              <div className="w-px h-[520px] bg-gradient-to-b from-transparent via-cyan-300/50 to-transparent" />
-
-              <div className="absolute top-1/2 -translate-y-1/2 flex flex-col items-center gap-4">
-                <div className="w-14 h-14 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl flex items-center justify-center">
-                  <Sparkles className="w-6 h-6 text-cyan-200" />
-                </div>
-
-                <div className="text-center">
-                  <div className="text-[12px] uppercase tracking-[0.26em] text-white/38">
-                    SHAIL
-                  </div>
-
-                  <div className="text-[14px] text-white/60 mt-1">
-                    Continuity Runtime
-                  </div>
-                </div>
-              </div>
+          </form>
+          {submitted && (
+            <div className="text-[11px] text-[#3B8BD4] font-mono uppercase tracking-wider mt-3 pl-5 flex items-center justify-center gap-1.5 animate-pulse">
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              Registration complete. Welcome to the flow.
             </div>
-          </div>
-
-          <div className="absolute right-0 top-0 w-[48%] h-full">
-            <ProductPanel />
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function ChaosPanel() {
-  return (
-    <div className="relative h-full flex items-center justify-center">
-      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.02] to-transparent rounded-[40px]" />
-
-      <div className="space-y-5 w-full max-w-[360px]">
-        {[
-          'project_context_final_v2.md',
-          'copy this into Claude',
-          'where did i save that prompt?',
-          'memory.md',
-          'ChatGPT conversation #12',
-          're-explaining architecture...',
-        ].map((item, i) => (
-          <div
-            key={i}
-            className="border border-white/8 bg-white/[0.025] rounded-2xl px-5 py-4 backdrop-blur-sm"
-          >
-            <div className="text-[13px] text-white/40 mb-2 uppercase tracking-[0.18em]">
-              Fragment
-            </div>
-
-            <div className="text-[15px] text-white/75">{item}</div>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function ProductPanel() {
-  return (
-    <div className="relative h-full flex items-center justify-center">
-      <div className="relative rounded-[32px] overflow-hidden border border-white/10 bg-[#0A0A0A] shadow-[0_0_120px_rgba(255,255,255,0.04)]">
-        <img
-          src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1600&auto=format&fit=crop"
-          alt="SHAIL Runtime"
-          className="w-[720px] h-auto object-cover"
-          fetchPriority="high"
-        />
-      </div>
-    </div>
-  )
-}
-
-function FragmentationSection() {
-  return (
-    <section className="relative py-40 px-6 md:px-12 lg:px-20">
-      <div className="max-w-[1400px] mx-auto">
-        <div className="max-w-[760px]">
-          <div className="text-[12px] uppercase tracking-[0.26em] text-white/38 mb-6">
-            Fragmentation
-          </div>
-
-          <h2 className="text-[44px] md:text-[68px] tracking-[-0.06em] leading-[0.95] font-semibold">
-            Modern work breaks continuity.
-          </h2>
-
-          <p className="mt-8 text-[20px] leading-[1.8] text-white/58 max-w-[700px]">
-            Every tool reset breaks momentum.
-            Every lost session interrupts thought.
-            Every repeated explanation slows cognition.
-          </p>
+          )}
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-8 mt-24">
-          {[
-            {
-              title: 'Founders',
-              desc: 'Re-explaining startup context across AI tools.',
-            },
-            {
-              title: 'Developers',
-              desc: 'Losing debugging continuity between sessions.',
-            },
-            {
-              title: 'Researchers',
-              desc: 'Fragmented notes, citations, and discoveries.',
-            },
-          ].map((item, i) => (
-            <div
-              key={i}
-              className="border border-white/8 rounded-[28px] p-10 bg-white/[0.02] backdrop-blur-sm"
-            >
-              <div className="text-[13px] uppercase tracking-[0.24em] text-white/34 mb-6">
-                {item.title}
-              </div>
-
-              <div className="text-[30px] tracking-[-0.04em] leading-[1.1] font-medium text-white/92">
-                {item.desc}
-              </div>
-            </div>
-          ))}
+        <div className="text-white/20 text-[11px] font-mono uppercase tracking-[0.25em] pt-8">
+          SHAIL © 2026. LOCAL-FIRST WORKSPACE CONTEXT ENGINE.
         </div>
       </div>
-    </section>
-  )
-}
-
-function WorkflowSection() {
-  return (
-    <section className="relative py-40 px-6 md:px-12 lg:px-20 border-t border-white/6">
-      <div className="max-w-[1500px] mx-auto space-y-40">
-        <WorkflowBlock
-          eyebrow="Capture"
-          title="Capture continuity automatically."
-          image="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1600&auto=format&fit=crop"
-        />
-
-        <WorkflowBlock
-          eyebrow="Retrieve"
-          title="Retrieve the right context instantly."
-          image="https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=1600&auto=format&fit=crop"
-          reverse={true}
-        />
-
-        <WorkflowBlock
-          eyebrow="Inject"
-          title="Give AI the missing continuity."
-          image="https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=1600&auto=format&fit=crop"
-        />
-      </div>
-    </section>
-  )
-}
-
-function WorkflowBlock({ eyebrow, title, image, reverse }) {
-  return (
-    <div
-      className={
-        reverse
-          ? 'grid lg:grid-cols-2 gap-20 items-center lg:[&>*:first-child]:order-2'
-          : 'grid lg:grid-cols-2 gap-20 items-center'
-      }
-    >
-      <div>
-        <div className="text-[12px] uppercase tracking-[0.26em] text-cyan-200/70 mb-6">
-          {eyebrow}
-        </div>
-
-        <h3 className="text-[42px] md:text-[64px] tracking-[-0.06em] leading-[0.94] font-semibold max-w-[620px]">
-          {title}
-        </h3>
-
-        <p className="mt-8 text-[19px] leading-[1.8] text-white/56 max-w-[560px]">
-          SHAIL preserves continuity across your workflow —
-          capturing context, retrieving relevant memory, and
-          restoring momentum across sessions.
-        </p>
-
-        <button className="mt-10 flex items-center gap-3 text-white/84 hover:text-white transition-colors">
-          Explore Runtime
-          <ChevronRight className="w-4 h-4" />
-        </button>
-      </div>
-
-      <div className="relative rounded-[32px] overflow-hidden border border-white/10 bg-[#090909] shadow-[0_0_120px_rgba(255,255,255,0.03)]">
-        <img
-          src={image}
-          alt={title}
-          className="w-full h-auto object-cover"
-          loading="lazy"
-        />
-      </div>
-    </div>
-  )
-}
-
-function PhilosophySection() {
-  return (
-    <section className="relative py-48 px-6 md:px-12 lg:px-20 border-t border-white/6">
-      <div className="max-w-[1100px] mx-auto text-center">
-        <div className="text-[12px] uppercase tracking-[0.28em] text-white/36 mb-8">
-          Philosophy
-        </div>
-
-        <h2 className="text-[52px] md:text-[88px] leading-[0.94] tracking-[-0.07em] font-semibold">
-          Technology should preserve thought.
-        </h2>
-
-        <p className="mt-12 text-[22px] leading-[1.9] text-white/58 max-w-[880px] mx-auto font-light">
-          Modern AI tools are powerful.
-          But every reset breaks momentum.
-          Every missing context switch interrupts thinking.
-          SHAIL exists to preserve continuity across your digital workflow.
-        </p>
-      </div>
-    </section>
-  )
-}
-
-function PricingSection() {
-  return (
-    <section className="relative py-40 px-6 md:px-12 lg:px-20 border-t border-white/6">
-      <div className="max-w-[1400px] mx-auto">
-        <div className="text-center mb-20">
-          <div className="text-[12px] uppercase tracking-[0.26em] text-white/38 mb-6">
-            Pricing
-          </div>
-
-          <h2 className="text-[48px] md:text-[72px] tracking-[-0.06em] leading-[0.96] font-semibold">
-            Start with continuity.
-          </h2>
-        </div>
-
-        <div className="grid lg:grid-cols-3 gap-8">
-          {[
-            {
-              title: 'Free',
-              price: '$0',
-              cta: 'Join Waitlist',
-            },
-            {
-              title: 'Pro',
-              price: '$19',
-              cta: 'Coming Soon',
-            },
-            {
-              title: 'Enterprise',
-              price: 'Custom',
-              cta: 'Talk to Founder',
-            },
-          ].map((tier, i) => (
-            <div
-              key={i}
-              className="rounded-[32px] border border-white/10 bg-white/[0.02] p-10"
-            >
-              <div className="text-[14px] uppercase tracking-[0.22em] text-white/38 mb-10">
-                {tier.title}
-              </div>
-
-              <div className="text-[68px] tracking-[-0.07em] font-semibold leading-none">
-                {tier.price}
-              </div>
-
-              <button className="mt-12 h-14 w-full rounded-full bg-white text-black font-medium hover:opacity-90 transition-all duration-300">
-                {tier.cta}
-              </button>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function FinalCTA() {
-  return (
-    <section className="relative py-48 px-6 md:px-12 lg:px-20 border-t border-white/6">
-      <div className="max-w-[1000px] mx-auto text-center">
-        <h2 className="text-[54px] md:text-[96px] tracking-[-0.08em] leading-[0.9] font-semibold">
-          Your  tools  should  remember  your  work.
-        </h2>
-
-        <p className="mt-10 text-[22px] leading-[1.8] text-white/56 max-w-[760px] mx-auto">
-        GET THE FLOW now!! 
-        </p>
-
-        <button className="mt-14 h-16 px-10 rounded-full bg-white text-black text-[16px] font-medium hover:opacity-90 transition-all duration-300">
-          Join Waitlist
-        </button>
-      </div>
-    </section>
+    </footer>
   )
 }
